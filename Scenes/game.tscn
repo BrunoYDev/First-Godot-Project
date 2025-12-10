@@ -1,0 +1,254 @@
+[gd_scene load_steps=19 format=3 uid="uid://c775bnt16l10a"]
+
+[ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://w08jdddvie0g" path="res://Scenes/game.gd" id="1_wowpa"]
+[ext_resource type="PackedScene" uid="uid://bnt6y488tkt7n" path="res://Objects/player.tscn" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://c7jyosq0skkoe" path="res://Objects/green_tree.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://d2kfppvqnbo8g" path="res://Objects/inivisible_wall.tscn" id="4_3dryh"]
+[ext_resource type="Texture2D" uid="uid://y78osdw0bolc" path="res://graphics/objects/box1.png" id="6_o5yvi"]
+[ext_resource type="Texture2D" uid="uid://b8fq8sgkmu4dx" path="res://graphics/objects/green car.png" id="7_rku1e"]
+[ext_resource type="Texture2D" uid="uid://d1h0ksxlju0ou" path="res://graphics/objects/house1.png" id="8_rfjv2"]
+[ext_resource type="Texture2D" uid="uid://y3ndpd5bhsi3" path="res://graphics/objects/tree2.png" id="9_1phco"]
+[ext_resource type="Texture2D" uid="uid://boj6kq1t4mduj" path="res://graphics/objects/tree potted.png" id="10_nb51f"]
+[ext_resource type="Texture2D" uid="uid://cfe22lwgaf1k2" path="res://graphics/objects/traffic.png" id="11_nnt18"]
+[ext_resource type="Texture2D" uid="uid://58kopy31xbf8" path="res://graphics/objects/taxi.png" id="12_rku1e"]
+[ext_resource type="FontFile" uid="uid://hqpa84d2dqvp" path="res://fonts/Better VCR 9.0.1.ttf" id="13_rfjv2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wowpa"]
+size = Vector2(378, 178)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ewbju"]
+size = Vector2(10, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85qyi"]
+size = Vector2(10, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iivbl"]
+size = Vector2(2, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rfjv2"]
+size = Vector2(8, 16)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_wowpa")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("1_ebmjs")
+metadata/_edit_lock_ = true
+
+[node name="Inivisible_Wall" parent="." instance=ExtResource("4_3dryh")]
+position = Vector2(203, 32)
+collision_layer = 8
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="Inivisible_Wall3" parent="Inivisible_Wall" instance=ExtResource("4_3dryh")]
+position = Vector2(-197, 298)
+rotation = 1.5707964
+collision_layer = 8
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="Inivisible_Wall2" parent="Inivisible_Wall" instance=ExtResource("4_3dryh")]
+position = Vector2(-221, -364)
+rotation = 1.5707964
+collision_layer = 8
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="Inivisible_Wall" parent="Inivisible_Wall" instance=ExtResource("4_3dryh")]
+position = Vector2(-405, -2)
+collision_layer = 8
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="Finish_Area" type="Area2D" parent="."]
+position = Vector2(-15, -296)
+collision_layer = 0
+collision_mask = 2
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish_Area"]
+position = Vector2(15, 67)
+shape = SubResource("RectangleShape2D_wowpa")
+
+[node name="Timer" type="Node" parent="."]
+
+[node name="Car_Timer" type="Timer" parent="Timer"]
+wait_time = 0.15
+autostart = true
+
+[node name="Game_Countdown" type="Timer" parent="Timer"]
+autostart = true
+
+[node name="Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Objects" instance=ExtResource("2_qxrlw")]
+position = Vector2(54, 194)
+
+[node name="Green_Tree" parent="Objects" instance=ExtResource("3_wrm1d")]
+position = Vector2(82, 225)
+collision_mask = 0
+
+[node name="Green_Tree2" parent="Objects" instance=ExtResource("3_wrm1d")]
+position = Vector2(57, 264)
+collision_mask = 0
+
+[node name="Green_Tree3" parent="Objects" instance=ExtResource("3_wrm1d")]
+position = Vector2(-5, 226)
+collision_mask = 0
+
+[node name="Green_Tree4" parent="Objects" instance=ExtResource("3_wrm1d")]
+position = Vector2(21, 236)
+collision_mask = 0
+
+[node name="Green_Tree5" parent="Objects" instance=ExtResource("3_wrm1d")]
+position = Vector2(105, 274)
+collision_mask = 0
+
+[node name="Green_Tree6" parent="Objects" instance=ExtResource("3_wrm1d")]
+position = Vector2(129, 236)
+collision_mask = 0
+
+[node name="Green_Tree7" parent="Objects" instance=ExtResource("3_wrm1d")]
+position = Vector2(-50, 289)
+collision_mask = 0
+
+[node name="Green_Tree8" parent="Objects" instance=ExtResource("3_wrm1d")]
+position = Vector2(-19, 264)
+collision_mask = 0
+
+[node name="Green_Tree9" parent="Objects" instance=ExtResource("3_wrm1d")]
+position = Vector2(-53, 227)
+collision_mask = 0
+
+[node name="Box" type="StaticBody2D" parent="Objects"]
+position = Vector2(-167, 234)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Box"]
+texture = ExtResource("6_o5yvi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Box"]
+shape = SubResource("RectangleShape2D_ewbju")
+
+[node name="Green_Tree10" parent="Objects" instance=ExtResource("3_wrm1d")]
+position = Vector2(-153, 236)
+collision_mask = 0
+
+[node name="Green_Car2" type="StaticBody2D" parent="Objects"]
+position = Vector2(-81, 62)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Green_Car2"]
+texture = ExtResource("7_rku1e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Green_Car2"]
+shape = SubResource("RectangleShape2D_85qyi")
+
+[node name="Green_Car" type="StaticBody2D" parent="Objects"]
+position = Vector2(-112, 64)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Green_Car"]
+texture = ExtResource("7_rku1e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Green_Car"]
+shape = SubResource("RectangleShape2D_85qyi")
+
+[node name="House1" type="Sprite2D" parent="Objects"]
+position = Vector2(-5, -287)
+texture = ExtResource("8_rfjv2")
+
+[node name="Tree2" type="Sprite2D" parent="Objects"]
+position = Vector2(-145, -218)
+texture = ExtResource("9_1phco")
+
+[node name="Tree3" type="Sprite2D" parent="Objects"]
+position = Vector2(-126, -241)
+texture = ExtResource("9_1phco")
+
+[node name="TreePotted" type="Sprite2D" parent="Objects"]
+position = Vector2(125, -216)
+texture = ExtResource("10_nb51f")
+
+[node name="Traffic_Light" type="StaticBody2D" parent="Objects"]
+position = Vector2(51, 12)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Traffic_Light"]
+texture = ExtResource("11_nnt18")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Traffic_Light"]
+position = Vector2(4, 7.5)
+shape = SubResource("RectangleShape2D_iivbl")
+
+[node name="Taxi" type="StaticBody2D" parent="Objects"]
+position = Vector2(145, 62)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Taxi"]
+texture = ExtResource("12_rku1e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Taxi"]
+shape = SubResource("RectangleShape2D_rfjv2")
+
+[node name="Car_Start_Positions" type="Node" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="Car_Start_Positions"]
+position = Vector2(-201, 93)
+metadata/_edit_lock_ = true
+
+[node name="Marker2D2" type="Marker2D" parent="Car_Start_Positions"]
+position = Vector2(203, 114)
+metadata/_edit_lock_ = true
+
+[node name="Marker2D3" type="Marker2D" parent="Car_Start_Positions"]
+position = Vector2(-202, 165)
+metadata/_edit_lock_ = true
+
+[node name="Marker2D4" type="Marker2D" parent="Car_Start_Positions"]
+position = Vector2(203, 141)
+metadata/_edit_lock_ = true
+
+[node name="Marker2D5" type="Marker2D" parent="Car_Start_Positions"]
+position = Vector2(205, 0)
+metadata/_edit_lock_ = true
+
+[node name="Marker2D6" type="Marker2D" parent="Car_Start_Positions"]
+position = Vector2(202, -27)
+metadata/_edit_lock_ = true
+
+[node name="Marker2D7" type="Marker2D" parent="Car_Start_Positions"]
+position = Vector2(-201, -52)
+metadata/_edit_lock_ = true
+
+[node name="Marker2D8" type="Marker2D" parent="Car_Start_Positions"]
+position = Vector2(-202, -90)
+metadata/_edit_lock_ = true
+
+[node name="Marker2D9" type="Marker2D" parent="Car_Start_Positions"]
+position = Vector2(-204, -115)
+metadata/_edit_lock_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Countdown" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -42.0
+offset_right = 42.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("13_rfjv2")
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Finish_Area" to="." method="_on_finish_area_body_entered"]
+[connection signal="timeout" from="Timer/Car_Timer" to="." method="_on_car_timer_timeout"]
+[connection signal="timeout" from="Timer/Game_Countdown" to="." method="_on_game_countdown_timeout"]
